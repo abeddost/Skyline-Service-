@@ -14,15 +14,21 @@ npm run preview   # serves dist/ locally
 ## Put it on Vercel
 
 1. Import the project in Vercel and set **Root Directory** to `website`. Vercel detects Astro on its own.
-2. Add the environment variable `SITE_URL` with the public address, for example `https://skyline-service.vercel.app`. Canonical links, the sitemap, `robots.txt` and share images are built from it. The planned domain is **mainstadt-reinigung.de**: once it is registered and connected in Vercel, set `SITE_URL` to `https://mainstadt-reinigung.de` and redeploy.
-3. Redirect the old address `skyline-service.netlify.app` to the new one, because printed cards and flyers show it.
+2. The public address is **https://www.mainstadt-reinigung.de**. It is set in `astro.config.mjs`; canonical links, the sitemap, `robots.txt` and share images are built from it. Do not set a `SITE_URL` environment variable in Vercel unless the address changes, because it overrides the one in the code.
+3. In Vercel under Domains, `www.mainstadt-reinigung.de` is the main address and `mainstadt-reinigung.de` (without www) redirects to it. The domain is registered at IONOS: the record for the bare domain has to point to Vercel there, with the value Vercel shows next to the domain.
+4. `skyline-service.vercel.app` forwards to the main address (`vercel.json`), so search engines only ever see one address.
+5. Redirect the old address `skyline-service.netlify.app` to the new one, because printed cards and flyers show it.
+
+## Short link for customers
+
+`/anfrage` forwards to `/angebot`, the page with the quote configurator. Send customers `www.mainstadt-reinigung.de/anfrage`. The forward is set in `vercel.json` (and in `astro.config.mjs` for local development).
 
 ## Open points for the owner (TODO)
 
 Nothing below is used on the site until it is confirmed.
 
 - [ ] **WhatsApp:** confirm that 0176 80012487 is reachable on WhatsApp. Every enquiry button depends on it.
-- [ ] **E-mail:** the site shows `afgrasheed301@gmail.com`. Change `business.email` in `src/config.ts` if another address should appear.
+- [ ] **E-mail:** the site shows `info@mainstadt-reinigung.de` (`business.email` in `src/config.ts`). Confirm that this mailbox exists at IONOS and that mail to it arrives.
 - [ ] **Service area:** which towns outside Frankfurt are served? Town pages (Offenbach, Eschborn, Bad Vilbel, Neu-Isenburg) are switched off until then (`flags.cityPages`).
 - [ ] **Opening hours:** not shown and not in the structured data yet.
 - [ ] **Weekend work:** the FAQ "Reinigen Sie auch am Wochenende?" is left out until answered.

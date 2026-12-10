@@ -2,6 +2,15 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/anfrage", "destination": "/angebot", "permanent": false },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "skyline-service.vercel.app" }],
+      "destination": "https://www.mainstadt-reinigung.de/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

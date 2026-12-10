@@ -10,7 +10,7 @@ import AreaMap from '../components/AreaMap.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { services } from '../data/services';
-import { faqSchema } from '../lib/schema';
+import { faqSchema, websiteSchema } from '../lib/schema';
 import { flags, whatsappLink } from '../config';
 
 // Two more questions (weekend work, how fast a quote arrives) are waiting for
@@ -46,7 +46,7 @@ const faqs = [
 <Base
   title="Gebäudereinigung, Umzug & Entrümpelung Frankfurt | Mainstadt Reinigung"
   description="Gebäude-, Büro- & Treppenhausreinigung, Umzüge und Entrümpelung in Frankfurt. Zuverlässig, pünktlich, umweltfreundlich. Jetzt unverbindlich anfragen."
-  schema={[faqSchema(faqs)]}
+  schema={[websiteSchema(Astro.site), faqSchema(faqs)]}
 >
   <Hero />
 

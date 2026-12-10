@@ -2,14 +2,32 @@ import { business } from '../config';
 import { services, type Service } from '../data/services';
 
 const abs = (path: string, site: URL | undefined) => new URL(path, site).toString();
+const siteName = `${business.shortName} ${business.descriptor}`;
+
+// Tells Google which name to show for the site in its results. Homepage only.
+export function websiteSchema(site: URL | undefined) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': abs('/#website', site),
+    url: abs('/', site),
+    name: siteName,
+    alternateName: ['Mainstadt Reinigung', business.brand],
+    inLanguage: 'de-DE',
+    publisher: { '@id': abs('/#business', site) },
+  };
+}
 
 export function businessSchema(site: URL | undefined) {
   return {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
     '@id': abs('/#business', site),
-    name: business.legalName,
-    alternateName: business.brand,
+    // The name people search for; it has to match the Google Business Profile.
+    name: business.brand,
+    legalName: business.legalName,
+    alternateName: siteName,
+    founder: { '@type': 'Person', name: business.owner },
     url: abs('/', site),
     telephone: business.phoneSchema,
     email: business.email,
@@ -49,7 +67,8 @@ export function serviceSchema(s: Service, site: URL | undefined, image?: string)
       s.key === 'umzug'
         ? {
             '@type': 'MovingCompany',
-            name: business.legalName,
+            name: business.brand,
+            legalName: business.legalName,
             telephone: business.phoneSchema,
             url: abs('/', site),
             address: {

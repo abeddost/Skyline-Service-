@@ -19,7 +19,7 @@ export const business = {
   phoneHref: 'tel:+4917680012487',
   phoneSchema: '+49 176 80012487',
   whatsappNumber: '4917680012487',
-  email: 'afgrasheed301@gmail.com',
+  email: 'info@mainstadt-reinigung.de',
   claim: 'Sauberkeit mit System',
 } as const;
 
