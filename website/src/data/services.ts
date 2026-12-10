@@ -155,7 +155,7 @@ const all: Service[] = [
     name: 'Büroreinigung',
     tagline: 'Saubere Arbeitsplätze für mehr Erfolg',
     icon: 'chair',
-    title: 'Büroreinigung Frankfurt – saubere Arbeitsplätze | Mainstadt Reinigung',
+    title: 'Büroreinigung Frankfurt – saubere Arbeitsplätze | Mainstadt',
     h1: 'Büroreinigung in Frankfurt am Main',
     description:
       'Büroreinigung in Frankfurt: saubere Arbeitsplätze, Küchen und Sanitärräume im festen Rhythmus. Zuverlässig, pünktlich, umweltfreundlich. Jetzt anfragen.',
@@ -279,7 +279,7 @@ const all: Service[] = [
     name: 'Treppenhausreinigung',
     tagline: 'Ein gepflegter erster Eindruck',
     icon: 'stairs',
-    title: 'Treppenhausreinigung Frankfurt – fester Rhythmus | Mainstadt Reinigung',
+    title: 'Treppenhausreinigung Frankfurt – fester Rhythmus | Mainstadt',
     h1: 'Treppenhausreinigung in Frankfurt am Main',
     description:
       'Treppenhausreinigung in Frankfurt für Hausverwaltungen, WEGs und Vermieter. Fester Rhythmus, gründliche Arbeit. Jetzt unverbindlich anfragen.',
@@ -494,7 +494,7 @@ const all: Service[] = [
     name: 'Entrümpelung',
     tagline: 'Platz für Neues',
     icon: 'box',
-    title: 'Entrümpelung & Haushaltsauflösung Frankfurt | Mainstadt Reinigung',
+    title: 'Entrümpelung & Haushaltsauflösung Frankfurt | Mainstadt',
     h1: 'Entrümpelung & Haushaltsauflösung in Frankfurt',
     description:
       'Entrümpelung in Frankfurt: Haushaltsauflösung, Keller, Dachboden und Sperrmüll mit fachgerechter Entsorgung. Schnell wieder Platz. Jetzt Angebot anfragen.',
@@ -595,24 +595,24 @@ const all: Service[] = [
     key: 'sonder',
     slug: 'sonderreinigung-frankfurt',
     name: 'Sonderreinigung',
-    tagline: 'Individuelle Lösungen nach Bedarf',
+    tagline: 'Endreinigung, Baureinigung & mehr',
     icon: 'broom',
-    title: 'Sonderreinigung Frankfurt – nach Renovierung, Umzug & mehr',
+    title: 'Sonderreinigung Frankfurt – Endreinigung & Baureinigung',
     h1: 'Sonderreinigung in Frankfurt am Main',
     description:
-      'Sonderreinigung in Frankfurt: Reinigung nach Renovierung, Umzug oder besonderen Anlässen. Individuell geplant, gründlich ausgeführt. Jetzt anfragen.',
+      'Sonderreinigung in Frankfurt: Endreinigung bei Auszug, Baureinigung nach Renovierung und einmalige Einsätze. Gründlich, zum Festpreis. Jetzt anfragen.',
     intro: [
       'Manche Reinigungsaufgaben passen in keinen festen Plan: der feine Baustaub nach der Renovierung, die Wohnung vor der Übergabe, die Räume nach einer Veranstaltung.',
       'Für solche Fälle gibt es unsere Sonderreinigung in Frankfurt, die wir genau auf Ihre Situation zuschneiden.',
     ],
     scope: [
       {
-        title: 'Reinigung nach Renovierung',
+        title: 'Baureinigung nach Renovierung',
         text: 'Baustaub, Farbspritzer und Kleberreste werden von Böden, Fenstern, Rahmen und Heizkörpern entfernt.',
       },
       {
-        title: 'Reinigung bei Ein- und Auszug',
-        text: 'Gründliche Reinigung leerer Räume vor der Wohnungsübergabe oder vor dem Einzug.',
+        title: 'Endreinigung bei Ein- und Auszug',
+        text: 'Gründliche Reinigung leerer Räume vor der Wohnungsübergabe oder vor dem Einzug, oft auch Umzugsreinigung genannt.',
       },
       {
         title: 'Reinigung nach Entrümpelung',
@@ -636,14 +636,14 @@ const all: Service[] = [
         ],
       },
       {
-        h2: 'Reinigung nach der Renovierung',
+        h2: 'Baureinigung nach Renovierung oder Umbau',
         paragraphs: [
           'Nach Malerarbeiten, einem neuen Boden oder einer Badsanierung liegt feiner Staub in jeder Ritze. Er setzt sich auf Fensterbänken, in Heizkörpern und auf Steckdosen ab und verteilt sich beim ersten Lüften erneut.',
           'Wir entfernen den Staub in der richtigen Reihenfolge von oben nach unten, lösen Farbspritzer und Kleberreste und reinigen Fenster und Rahmen. Danach können Sie einziehen oder die Räume übergeben.',
         ],
       },
       {
-        h2: 'Saubere Übergabe bei Ein- und Auszug',
+        h2: 'Endreinigung zur Wohnungsübergabe',
         paragraphs: [
           'Bei der Wohnungsübergabe zählt der Zustand der Räume. Eine gründliche Reinigung von Küche, Bad, Böden, Türen und Fenstern erspart Diskussionen mit dem Vermieter oder dem Nachmieter.',
           'Weil wir auch Umzüge und Entrümpelungen übernehmen, können Sie alle Schritte in einem Auftrag bündeln: ausräumen, transportieren, reinigen.',
@@ -674,8 +674,12 @@ const all: Service[] = [
         a: 'Das hängt von Fläche, Art der Verschmutzung und Aufwand ab. Sie erhalten ein Festpreisangebot nach Besichtigung oder anhand von Fotos.',
       },
       {
-        q: 'Reinigen Sie nach Handwerkerarbeiten?',
+        q: 'Übernehmen Sie die Baureinigung nach Handwerkerarbeiten?',
         a: 'Ja. Wir entfernen Baustaub, Farbspritzer und Kleberreste und reinigen Böden, Fenster, Rahmen und Heizkörper.',
+      },
+      {
+        q: 'Bieten Sie eine Endreinigung beim Auszug an?',
+        a: 'Ja. Wir reinigen die leeren Räume vor der Wohnungsübergabe: Küche, Bad, Böden, Türen und Fenster. Den Umfang stimmen wir vorher mit Ihnen ab.',
       },
       {
         q: 'Kann ich die Reinigung mit einem Umzug oder einer Entrümpelung verbinden?',

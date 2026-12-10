@@ -1,4 +1,4 @@
-import { business } from '../config';
+import { business, local } from '../config';
 import { services, type Service } from '../data/services';
 
 const abs = (path: string, site: URL | undefined) => new URL(path, site).toString();
@@ -41,7 +41,21 @@ export function businessSchema(site: URL | undefined) {
       addressLocality: business.city,
       addressCountry: business.country,
     },
-    areaServed: [{ '@type': 'City', name: 'Frankfurt am Main' }],
+    ...(local.geo ? { geo: { '@type': 'GeoCoordinates', latitude: local.geo.lat, longitude: local.geo.lng } } : {}),
+    ...(local.hours.length
+      ? {
+          openingHoursSpecification: local.hours.map((h) => ({
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: h.days,
+            opens: h.opens,
+            closes: h.closes,
+          })),
+        }
+      : {}),
+    ...(local.profiles.length ? { sameAs: local.profiles } : {}),
+    areaServed: [
+      { '@type': 'City', name: 'Frankfurt am Main', sameAs: 'https://www.wikidata.org/wiki/Q1794' },
+    ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Leistungen',
@@ -62,7 +76,7 @@ export function serviceSchema(s: Service, site: URL | undefined, image?: string)
     description: s.description,
     url: abs(`/${s.slug}`, site),
     ...(image ? { image: abs(image, site) } : {}),
-    areaServed: { '@type': 'City', name: 'Frankfurt am Main' },
+    areaServed: { '@type': 'City', name: 'Frankfurt am Main', sameAs: 'https://www.wikidata.org/wiki/Q1794' },
     provider:
       s.key === 'umzug'
         ? {

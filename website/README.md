@@ -17,7 +17,7 @@ npm run preview   # serves dist/ locally
 2. The public address is **https://www.mainstadt-reinigung.de**. It is set in `astro.config.mjs`; canonical links, the sitemap, `robots.txt` and share images are built from it. Do not set a `SITE_URL` environment variable in Vercel unless the address changes, because it overrides the one in the code.
 3. In Vercel under Domains, `www.mainstadt-reinigung.de` is the main address and `mainstadt-reinigung.de` (without www) redirects to it. The domain is registered at IONOS: the record for the bare domain has to point to Vercel there, with the value Vercel shows next to the domain.
 4. `skyline-service.vercel.app` forwards to the main address (`vercel.json`), so search engines only ever see one address.
-5. Redirect the old address `skyline-service.netlify.app` to the new one, because printed cards and flyers show it.
+5. Redirect the old address `skyline-service.netlify.app` to the new one, because printed cards and flyers show it. The folder `../netlify-redirect/` holds the finished redirect: in Netlify open the old site, go to **Deploys** and drag that folder onto the page. Until then the old site stays visible under the old name.
 
 ## Short link for customers
 
@@ -30,14 +30,14 @@ Nothing below is used on the site until it is confirmed.
 - [ ] **WhatsApp:** confirm that 0176 80012487 is reachable on WhatsApp. Every enquiry button depends on it.
 - [ ] **E-mail:** the site shows `info@mainstadt-reinigung.de` (`business.email` in `src/config.ts`). Confirm that this mailbox exists at IONOS and that mail to it arrives.
 - [ ] **Service area:** which towns outside Frankfurt are served? Town pages (Offenbach, Eschborn, Bad Vilbel, Neu-Isenburg) are switched off until then (`flags.cityPages`).
-- [ ] **Opening hours:** not shown and not in the structured data yet.
+- [ ] **Opening hours:** not shown and not in the structured data yet. Once confirmed, fill in `local.hours` in `src/config.ts`; the structured data picks them up.
 - [ ] **Weekend work:** the FAQ "Reinigen Sie auch am Wochenende?" is left out until answered.
 - [ ] **How fast a quote arrives:** the FAQ "Wie schnell bekomme ich ein Angebot?" is left out until answered.
 - [ ] **Autoaufbereitung:** registered as a trade but not on the flyer. Switched off (`flags.autoaufbereitung`); the page and its photo still have to be made.
 - [ ] **Impressum:** add the USt-IdNr. or Wirtschafts-Identifikationsnummer if there is one.
 - [ ] **Datenschutz and Impressum:** both are drafts that match what the site does. Have them checked, for example with the eRecht24 generator or by a lawyer.
-- [ ] **Google Business Profile and Instagram:** add the links to `sameAs` in `src/lib/schema.ts` once they exist.
-- [ ] **Map position:** add `geo` (latitude and longitude from Google Maps) in `src/lib/schema.ts`.
+- [ ] **Google Business Profile and Instagram:** add the links to `local.profiles` in `src/config.ts` once they exist.
+- [ ] **Map position:** add latitude and longitude from Google Maps to `local.geo` in `src/config.ts`.
 - [ ] **Real reviews:** the reviews section does not exist yet and must only ever show real Google reviews.
 - [ ] **Real photos:** every photo, every before/after pair and every hero picture is AI-generated and labelled "Symbolbild". Replace them with real job photos when available, then set `flags.beforeAfterIsSymbolic` to `false`.
 - [ ] **Scroll hero for Gebäudereinigung and Sonderreinigung:** these two pages still open with a photo. Once clips exist, add them as described under "Scroll hero" below.

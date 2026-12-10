@@ -23,6 +23,24 @@ export const business = {
   claim: 'Sauberkeit mit System',
 } as const;
 
+// Details for Google that the owner still has to confirm. Each one is left out
+// of the structured data while it is empty, so nothing unconfirmed goes out.
+export const local: {
+  geo: { lat: number; lng: number } | null;
+  hours: { days: string[]; opens: string; closes: string }[];
+  profiles: string[];
+} = {
+  // Position of the business from Google Maps (right-click the pin, copy the
+  // two numbers), e.g. { lat: 50.0987, lng: 8.7012 }.
+  geo: null,
+  // Opening hours, e.g.
+  // [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '18:00' },
+  //  { days: ['Saturday'], opens: '09:00', closes: '14:00' }]
+  hours: [],
+  // Links to the Google Business Profile, Instagram, Facebook and so on.
+  profiles: [],
+};
+
 export const flags = {
   // Trade is registered but not on the flyer. Needs the owner's confirmation.
   autoaufbereitung: false,
