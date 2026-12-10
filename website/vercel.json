@@ -5,9 +5,9 @@
   "redirects": [
     { "source": "/anfrage", "destination": "/angebot", "permanent": false },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "skyline-service.vercel.app" }],
-      "destination": "https://www.mainstadt-reinigung.de/:path*",
+      "destination": "https://www.mainstadt-reinigung.de/$1",
       "permanent": true
     }
   ],
