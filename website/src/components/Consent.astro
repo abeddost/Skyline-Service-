@@ -1,0 +1,35 @@
+---
+// Consent notice for the Google tag. Nothing from Google is loaded and no
+// cookie is set until the visitor taps "Akzeptieren" (scripts/consent.ts).
+// Both buttons look the same on purpose: refusing must be as easy as agreeing.
+// The notice does not block the page. Without a tag ID in config.ts it
+// renders nothing.
+import Icon from './Icon.astro';
+import { tracking } from '../config';
+---
+
+{
+  tracking.googleTagId && (
+    <section class="consent" aria-label="Cookie-Einstellungen" data-cookie-notice data-tag={tracking.googleTagId} hidden>
+      <div class="consent__head">
+        <Icon name="shield" size={20} ring />
+        <p class="consent__title" tabindex="-1" data-cookie-title>
+          Dürfen wir Besuche zählen?
+        </p>
+      </div>
+      <p>
+        Mit Ihrer Zustimmung nutzen wir Google Analytics und setzen dafür Cookies. Die Website funktioniert auch ohne. Ihre Auswahl
+        können Sie jederzeit unten auf der Seite ändern. <a href="/datenschutz#google-analytics">Mehr im Datenschutz</a>
+      </p>
+      <p class="consent__status" data-cookie-status hidden />
+      <div class="consent__actions">
+        <button type="button" class="btn btn--outline btn--sm" data-cookie-deny>
+          Ablehnen
+        </button>
+        <button type="button" class="btn btn--outline btn--sm" data-cookie-accept>
+          Akzeptieren
+        </button>
+      </div>
+    </section>
+  )
+}

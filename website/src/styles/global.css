@@ -2005,6 +2005,114 @@ html:not(.js) .ba-grid__more {
   }
 }
 
+.footer__btn {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-text);
+  font: inherit;
+  cursor: pointer;
+}
+.footer__btn:hover {
+  color: var(--c-heading);
+  text-decoration: underline;
+}
+
+/* ---------- Consent notice ----------
+   A small card that never blocks the page. On desktop it hangs under the
+   header on the right. On phones it sits at the bottom, except on pages
+   that open with a full-screen hero: their headline and main button are at
+   the bottom, so there it sits under the header (.consent--top, set in
+   scripts/consent.ts). */
+.consent {
+  --shift: 14px;
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--bar-h) + 12px);
+  z-index: 95;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius);
+  background: rgba(16, 18, 22, 0.9);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 20px 56px rgba(0, 0, 0, 0.6);
+  color: var(--c-text);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  animation: consent-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition: bottom 0.3s ease;
+}
+.reduce .consent {
+  animation: none;
+}
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift));
+  }
+}
+.consent.consent--top {
+  --shift: -14px;
+  top: calc(var(--header-h) + 8px);
+  bottom: auto;
+}
+@media (max-width: 899px) {
+  /* The action bar slides away while the configurator is on screen. */
+  body:has(.sticky-bar.is-hidden) .consent:not(.consent--top) {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+.consent p {
+  margin: 0;
+}
+.consent__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.consent__head .icon--ring {
+  width: 38px;
+  height: 38px;
+}
+.consent .consent__title {
+  font: 600 1.125rem/1.25 var(--font-display);
+  color: var(--c-heading);
+  outline: none;
+}
+.consent .consent__status {
+  color: var(--c-heading);
+  font-weight: 600;
+}
+.consent__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 2px;
+}
+@media (min-width: 900px) {
+  .consent,
+  .consent.consent--top {
+    --shift: -14px;
+    top: calc(var(--header-h) + 12px);
+    bottom: auto;
+    left: auto;
+    /* Right edge lines up with the page content. */
+    right: max(24px, calc((100vw - var(--container)) / 2));
+    width: 400px;
+    gap: 14px;
+    padding: 20px;
+  }
+}
+
 /* ---------- Sticky mobile bar + WhatsApp button ---------- */
 .sticky-bar {
   position: fixed;

@@ -2,17 +2,14 @@
 // can leave and come back. The finished request opens WhatsApp with a readable
 // summary; nothing is sent to our own server.
 
+import { track } from './consent';
+
 const STORE = 'skyline-angebot-v1';
 const PLZ = /^\d{5}$/;
 // German landline or mobile, with or without +49 / 0049, spaces, dashes, slashes.
 const PHONE = /^(\+49|0049|0)[1-9][\d\s\-/()]{5,16}$/;
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-
-function track(event: string, data: Record<string, unknown> = {}) {
-  const w = window as Window & { dataLayer?: unknown[] };
-  w.dataLayer?.push({ event, ...data });
-}
 
 export function initConfigurator() {
   const root = document.querySelector<HTMLElement>('[data-cfg]');

@@ -36,6 +36,13 @@ export const flags = {
   beforeAfterIsSymbolic: true,
 } as const;
 
+// Google tag from Google Analytics (Admin → Data streams → "View tag
+// instructions"). It only loads after the visitor agrees in the consent
+// notice. Set it to '' to switch Analytics and the notice off.
+export const tracking = {
+  googleTagId: 'GTM-54M7VZP2',
+} as const;
+
 export function whatsappLink(text = 'Hallo Mainstadt Reinigung, ich interessiere mich für ein unverbindliches Angebot.') {
   return `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }

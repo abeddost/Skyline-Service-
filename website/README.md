@@ -48,9 +48,19 @@ Nothing below is used on the site until it is confirmed.
 
 There is no contact form and no server. The Angebots-Konfigurator collects the answers in the browser and opens WhatsApp with a readable summary; the visitor sends it there. Answers are kept in the browser's local storage so they survive a page change. Phone and e-mail are shown as plain links.
 
+## Google Analytics and the consent notice
+
+The Google tag (`tracking.googleTagId` in `src/config.ts`) loads only after a visitor taps "Akzeptieren" in the consent notice. Before that, nothing is requested from Google and no cookie is set. The choice is kept in the browser and can be changed with "Cookie-Einstellungen" in the footer; withdrawing deletes the Analytics cookies.
+
+- Notice: `src/components/Consent.astro`, behaviour in `src/scripts/consent.ts`, styles under "Consent notice" in `src/styles/global.css`.
+- Both buttons look the same on purpose: German rules require that refusing is as easy as agreeing.
+- After consent these events are sent to Analytics: `click_call`, `click_whatsapp`, `form_start`, `form_step`, `generate_lead` (a finished request opened in WhatsApp).
+- Setting `googleTagId` to `''` removes the tag, the notice and the footer link.
+- The Datenschutzerklärung says that visit data is deleted after two months. That is the default in Google Analytics (Admin → Data collection and modification → Data retention). If it is changed there, change the text too.
+
 ## What is not on the site
 
-- **No tracking and no cookies**, so there is no cookie banner. The click events (`click_call`, `click_whatsapp`, `form_start`, `form_step`, `generate_lead`) are already pushed to `window.dataLayer` if one exists. Before adding Google Analytics, Google Ads or the Meta Pixel, add a consent banner and extend the Datenschutzerklärung.
+- **No advertising tags.** Before adding Google Ads or the Meta Pixel, extend the consent notice (it only asks for statistics) and the Datenschutzerklärung.
 - **No animation libraries.** GSAP and Lenis were removed. All behaviour is in `src/scripts/` (about 10 KB of JavaScript in total).
 - **Lighthouse has not been measured yet.** Run it in Chrome DevTools (Lighthouse tab, mobile) against the deployed site.
 

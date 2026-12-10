@@ -1,7 +1,7 @@
 ---
 import DesignerCredit from "./DesignerCredit.astro";
 import Logo from './Logo.astro';
-import { business, whatsappLink, mailLink } from '../config';
+import { business, tracking, whatsappLink, mailLink } from '../config';
 import { services } from '../data/services';
 const year = new Date().getFullYear();
 ---
@@ -42,6 +42,15 @@ const year = new Date().getFullYear();
           <li><a href="/kontakt">Kontakt</a></li>
           <li><a href="/impressum">Impressum</a></li>
           <li><a href="/datenschutz">Datenschutz</a></li>
+          {
+            tracking.googleTagId && (
+              <li>
+                <button type="button" class="footer__btn" data-cookie-open>
+                  Cookie-Einstellungen
+                </button>
+              </li>
+            )
+          }
         </ul>
       </div>
     </div>

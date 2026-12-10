@@ -1,8 +1,12 @@
 // All behaviour of the site. Plain DOM code, no animation libraries.
 import { initHeroScroll } from './hero-scroll';
 import { initConfigurator } from './configurator';
+import { initConsent, track } from './consent';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Consent notice and, after agreement, the Google tag.
+initConsent();
 
 // ----- header -----
 const header = document.querySelector<HTMLElement>('[data-header]');
@@ -149,12 +153,10 @@ if (bar && cfg && 'IntersectionObserver' in window) {
 const fab = document.querySelector<HTMLElement>('[data-wa-fab]');
 if (fab && !reduce) setTimeout(() => fab.classList.add('is-pulse'), 8000);
 
-// ----- click events for analytics (only does something once a tag manager
-// with consent is added; see README) -----
+// ----- click events for Google Analytics (sent only after consent) -----
 document.addEventListener('click', (e) => {
   const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
-  const w = window as Window & { dataLayer?: unknown[] };
-  if (el) w.dataLayer?.push({ event: el.dataset.track });
+  if (el?.dataset.track) track(el.dataset.track);
 });
 
 initConfigurator();

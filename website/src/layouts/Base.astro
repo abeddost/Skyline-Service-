@@ -7,6 +7,7 @@ import bodyFontUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-n
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyBar from '../components/StickyBar.astro';
+import Consent from '../components/Consent.astro';
 import { business } from '../config';
 import { businessSchema, breadcrumbSchema } from '../lib/schema';
 
@@ -71,6 +72,7 @@ const jsonld = [businessSchema(Astro.site), ...(crumbs ? [breadcrumbSchema(crumb
   </head>
   <body>
     <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+    <Consent />
     <Header />
     <main id="inhalt">
       <slot />

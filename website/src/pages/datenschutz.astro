@@ -1,7 +1,8 @@
 ---
 // Draft privacy policy matching what this site actually does: static hosting
-// on Vercel, no cookies, no tracking, no contact form, WhatsApp and e-mail
-// links, self-hosted fonts. The owner should have it checked (see README).
+// on Vercel, Google Analytics only after consent (components/Consent.astro),
+// no contact form, WhatsApp and e-mail links, self-hosted fonts. The owner
+// should have it checked (see README).
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { business, mailLink } from '../config';
@@ -32,9 +33,10 @@ const crumbs = [
 
       <h2>2. Überblick</h2>
       <p>
-        Diese Website kommt ohne Cookies, ohne Analyse-Werkzeuge und ohne Werbe-Tracking aus. Es gibt kein Kontaktformular, das Daten
-        an uns sendet. Personenbezogene Daten verarbeiten wir nur, wenn Sie die Website aufrufen (Server-Protokolle des Hosters) und
-        wenn Sie von sich aus Kontakt mit uns aufnehmen.
+        Diese Website kommt ohne Werbe-Tracking aus. Cookies und ein Analyse-Werkzeug (Google Analytics) setzen wir nur ein, wenn
+        Sie dem ausdrücklich zustimmen. Es gibt kein Kontaktformular, das Daten an uns sendet. Im Übrigen verarbeiten wir
+        personenbezogene Daten nur, wenn Sie die Website aufrufen (Server-Protokolle des Hosters) und wenn Sie von sich aus Kontakt
+        mit uns aufnehmen.
       </p>
 
       <h2>3. Hosting</h2>
@@ -75,20 +77,45 @@ const crumbs = [
         56410 Montabaur, Deutschland, bereitgestellt.
       </p>
 
-      <h2>7. Schriftarten</h2>
+      <h2 id="google-analytics">7. Google Analytics und Google Tag Manager</h2>
+      <p>
+        Nur wenn Sie im Hinweis „Dürfen wir Besuche zählen?“ auf „Akzeptieren“ tippen, laden wir den Google Tag Manager und Google
+        Analytics 4. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Wir möchten damit
+        verstehen, welche Seiten gelesen werden und wie Besucher zu einer Anfrage kommen.
+      </p>
+      <p>
+        Google Analytics setzt dafür Cookies (zum Beispiel „_ga“, Laufzeit bis zu zwei Jahre) und verarbeitet Angaben zu Ihrem
+        Besuch: aufgerufene Seiten, Zeitpunkt und Dauer des Besuchs, die Seite, von der Sie kommen, den ungefähren Standort, Geräte-
+        und Browserdaten sowie Klicks auf die Schaltflächen für Anruf, WhatsApp und Angebotsanfrage. Was Sie im
+        Angebots-Konfigurator eintragen, wird dabei nicht übertragen. Nach Angaben von Google wird Ihre IP-Adresse in Google
+        Analytics 4 nicht gespeichert. Werbefunktionen von Google nutzen wir nicht.
+      </p>
+      <p>
+        Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Dabei können Daten an die Google LLC
+        in den USA übermittelt werden. Google ist unter dem EU-US Data Privacy Framework zertifiziert. Die Daten zu einzelnen
+        Besuchen werden in Google Analytics nach zwei Monaten gelöscht.
+      </p>
+      <p>
+        Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen: über „Cookie-Einstellungen“ am Ende jeder
+        Seite. Die Cookies von Google Analytics werden dann gelöscht. Ihre Auswahl speichern wir im lokalen Speicher Ihres Browsers,
+        damit wir Sie nicht bei jedem Seitenaufruf erneut fragen (§ 25 Abs. 2 Nr. 2 TDDDG). Ohne Ihre Einwilligung werden keine
+        Cookies gesetzt und es wird keine Verbindung zu Google aufgebaut.
+      </p>
+
+      <h2>8. Schriftarten</h2>
       <p>
         Die auf dieser Website verwendeten Schriftarten sind lokal eingebunden. Beim Laden der Schriften wird keine Verbindung zu
         Servern Dritter aufgebaut.
       </p>
 
-      <h2>8. Speicherdauer</h2>
+      <h2>9. Speicherdauer</h2>
       <p>
         Anfragen und die dazugehörige Kommunikation löschen wir, sobald sie für die Bearbeitung nicht mehr erforderlich sind und
         keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Kommt ein Auftrag zustande, gelten die handels- und
         steuerrechtlichen Aufbewahrungsfristen.
       </p>
 
-      <h2>9. Ihre Rechte</h2>
+      <h2>10. Ihre Rechte</h2>
       <p>Sie haben nach der DSGVO folgende Rechte:</p>
       <ul>
         <li>Auskunft über die zu Ihrer Person gespeicherten Daten (Art. 15)</li>
@@ -105,8 +132,8 @@ const crumbs = [
         Informationsfreiheit, Postfach 3163, 65021 Wiesbaden.
       </p>
 
-      <h2>10. Stand</h2>
-      <p>Diese Datenschutzerklärung hat den Stand November 2026.</p>
+      <h2>11. Stand</h2>
+      <p>Diese Datenschutzerklärung hat den Stand Dezember 2026.</p>
     </div>
   </section>
 </Base>
